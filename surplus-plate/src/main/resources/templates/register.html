@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="en" th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org"><head th:replace="~{fragments :: head('Join the network')}"></head><body>
+<header th:replace="~{fragments :: nav}"></header><main class="portal portal-auth"><h1 data-i18n>Join the rescue network</h1><p data-i18n>Choose how you will help. Donors and NGOs are reviewed before posting or reserving food.</p><section>
+<form class="portal-form" th:action="@{/register}" method="post">
+<label data-i18n>Account type<select name="role" required><option data-i18n value="DONOR">Food donor</option><option data-i18n value="NGO">NGO / distribution organisation</option><option data-i18n value="VOLUNTEER">Volunteer</option></select></label>
+<label data-i18n>Your name / organisation name<input name="name" required maxlength="120" autocomplete="organization"></label>
+<label data-i18n>Email<input placeholder="you@example.org" type="email" name="email" required maxlength="254" autocomplete="email"></label>
+<label data-i18n>Password<input placeholder="Enter your password" type="password" name="password" required minlength="12" maxlength="72" autocomplete="new-password"><small data-i18n>At least 12 characters, at most 72 UTF-8 bytes.</small></label>
+<label data-i18n>Contact phone<input name="phone" type="tel" required maxlength="30" autocomplete="tel"></label>
+<label data-i18n>Full address<textarea name="address" required maxlength="500" autocomplete="street-address"></textarea><small data-i18n>For NGOs, this is the destination for reserved food. Include building, street, area and city.</small></label>
+<label data-i18n>Registration / food-business credential<input name="credential" maxlength="300"><small data-i18n>Required for donors and NGOs: registration or licence number and issuing authority. Administrators verify this outside the app. Volunteers may leave this blank.</small></label>
+<p data-i18n class="portal-muted">Your contact details are stored to coordinate rescues. Pickup and destination addresses are shared with participating organisations and volunteers. Contact the administrator to correct or remove your account.</p>
+<button data-i18n class="btn btn-primary" type="submit">Create account</button></form></section><a data-i18n th:href="@{/login}">Already registered? Sign in</a></main><footer th:replace="~{fragments :: footer}"></footer></body></html>

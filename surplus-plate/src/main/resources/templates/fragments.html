@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="en" th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org"><body>
+<th:block th:fragment="catalog">
+  <link rel="preload" as="font" type="font/woff2" crossorigin th:href="@{/fonts/noto-sans-kannada.woff2}">
+  <link rel="preload" as="font" type="font/woff2" crossorigin th:href="@{/fonts/noto-sans-devanagari.woff2}">
+  <script defer th:src="@{/js/surplus-languages.js}"></script>
+</th:block>
+<select th:fragment="language" id="lang-select" class="lang-select" aria-label="Language selector" data-language-picker><option value="en">English</option><option value="kn">ಕನ್ನಡ</option><option value="hi">हिन्दी</option></select>
+<head th:fragment="head(title)">
+  <script th:replace="~{fragments :: catalog}"></script><script defer th:src="@{/js/language.js}"></script>
+  <link rel="icon" href="data:,"><meta name="referrer" content="no-referrer"><script defer th:src="@{/js/portal.js}"></script>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-message="{0} | {1}" th:data-arg0="${title}" th:data-arg1="&#x27;app.name&#x27;" data-kinds="kk" th:text="${title} + ' | Surplus Plate'">Surplus Plate</title>
+  <link rel="stylesheet" th:href="@{/css/site.css}"><link rel="stylesheet" th:href="@{/css/portal.css}">
+</head>
+<header th:fragment="nav" class="portal-nav">
+  <a th:href="@{/}" class="brand-logo" th:fragment="brand" aria-label="Surplus Plate Home">
+        <span class="logo-icon-wrapper">
+          <svg class="brand-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="2.2" class="plate-rim" />
+            <circle cx="16" cy="16" r="10" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 3" class="plate-inner" />
+            <path d="M16 16C16 11.5 19.5 9.5 22 9.5C22 13 20 16 16 16Z" fill="currentColor" class="logo-leaf" />
+            <path d="M16 16C16 12 12.5 10.5 10.5 10.5C10.5 13.5 12.5 16 16 16Z" fill="currentColor" opacity="0.75" class="logo-leaf-small" />
+            <path d="M16 16V22" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span data-i18n class="brand-main">Surplus</span><span data-i18n class="brand-accent">Plate</span>
+        </span>
+      </a>
+  <nav aria-label="Main navigation"><select th:replace="~{fragments :: language}"></select><a data-i18n th:href="@{/#listings}">Find food</a><a data-i18n th:href="@{/dashboard}">My dashboard</a><a data-i18n th:href="@{/register}" th:if="${account == null}">Join the network</a>
+  <form th:if="${account != null}" th:action="@{/logout}" method="post"><button data-i18n class="btn btn-secondary btn-sm">Sign out</button></form></nav>
+</header>
+<div th:fragment="flash" aria-live="polite"><p data-system class="portal-notice" th:if="${notice}" th:text="${notice}"></p><p data-system class="portal-problem" th:if="${problem}" th:text="${problem}"></p></div>
+<footer class="portal-footer" th:fragment="footer"><a data-i18n th:href="@{/}">Surplus Plate</a> &middot; <span data-i18n>Food rescue network</span></footer>
+</body></html>

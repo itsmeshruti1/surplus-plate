@@ -1,0 +1,16 @@
+{
+  "name": "surplus-plate-qa",
+  "private": true,
+  "scripts": {
+    "e2e": "playwright test",
+    "lint": "eslint surplus-plate/src/main/resources/static/js playwright.config.mjs",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.browser.json"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.0",
+    "@types/node": "^24.0.0",
+    "eslint": "^9.39.0",
+    "globals": "^16.5.0",
+    "typescript": "~5.9.3"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "compilerOptions": {
+    "strict": true, "target": "ES2022", "module": "NodeNext", "moduleResolution": "NodeNext",
+    "types": ["node"], "allowJs": true, "noEmit": true
+  },
+  "include": ["tests/**/*.ts", "playwright.config.mjs", "surplus-plate/src/main/resources/static/js/*.js"]
+}

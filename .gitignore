@@ -1,0 +1,11 @@
+**/build/
+**/target/
+.tools/
+.m2/
+**/data/
+.env
+*.log
+
+node_modules/
+test-results/
+playwright-report/

@@ -20,6 +20,7 @@ public class WebConfig implements WebMvcConfigurer {
         resolver.setDefaultLocale(Locale.ENGLISH);
         resolver.setCookieMaxAge(Duration.ofDays(30));
         resolver.setCookiePath("/");
+        resolver.setCookieHttpOnly(false); // Shared browser presentation preference.
         return resolver;
     }
 

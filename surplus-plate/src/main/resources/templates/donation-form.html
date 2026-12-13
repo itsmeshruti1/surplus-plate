@@ -1,0 +1,20 @@
+<label data-i18n>Pickup latitude<input type="number" name="latitude" min="-90" max="90" step="any" th:value="${donation?.latitude}"></label>
+<label data-i18n>Pickup longitude<input type="number" name="longitude" min="-180" max="180" step="any" th:value="${donation?.longitude}"></label>
+<!DOCTYPE html><html lang="en" th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org"><head th:replace="~{fragments :: head('Food donation')}"></head><body>
+<header th:replace="~{fragments :: nav}"></header><main class="portal"><h1 data-system th:text="${donation == null ? 'Share surplus food' : 'Edit donation'}"></h1><p data-i18n>Record the actual batch details. All times below are India Standard Time (IST).</p>
+<p data-i18n class="portal-problem" th:if="${!account.verified()}">Your credentials are pending approval. You can publish donations after administrator review.</p><section>
+<form class="portal-form" th:action="@{/donations/save}" method="post">
+<input th:if="${donation != null}" type="hidden" name="id" th:value="${donation.id}">
+<label data-i18n>Food name<input name="title" required maxlength="160" th:value="${donation?.title}"></label>
+<label data-i18n>Category<select name="category" required><option data-system th:each="c : ${ {'Cooked','Bakery','Chilled','Packaged','Produce'} }" th:value="${c}" th:text="${c}" th:selected="${donation != null and donation.category == c}"></option></select></label>
+<label data-i18n>Portions / units<input type="number" name="portions" required min="1" max="100000" th:value="${donation?.totalPortions}"></label>
+<label data-i18n>Prepared / produced at (IST)<input type="datetime-local" name="preparedAt" required th:value="${prepared}"></label>
+<label data-i18n>Safe consumption deadline (IST)<input type="datetime-local" name="expiresAt" required th:value="${expires}"></label>
+<label data-i18n>Storage and transport instructions<textarea name="storage" required maxlength="500" th:text="${donation?.storage}"></textarea></label>
+<label data-i18n>Allergens<input name="allergens" required maxlength="300" th:value="${donation?.allergens}"><small data-i18n>List known allergens. State unknown if not verified; do not assume allergen-free.</small></label>
+<label data-i18n>Measured food temperature (°C)<input type="number" name="temperature" required min="-80" max="150" step="0.1" th:value="${donation?.temperature}"></label>
+<label data-i18n>Packaging and food condition<input name="packaging" required maxlength="300" th:value="${donation?.packaging}"></label>
+<label data-i18n>Pickup address<textarea name="address" required maxlength="500" th:text="${donation != null ? donation.address : account.address}"></textarea></label>
+<p data-i18n class="portal-muted">A temperature record does not certify food safety. Follow applicable food-handling requirements and do not donate unsafe food. Reserved batches cannot be edited.</p>
+<button data-i18n class="btn btn-primary" th:disabled="${!account.verified()}">Save donation</button><a data-i18n th:href="@{/dashboard}">Back to dashboard</a>
+</form></section></main><footer th:replace="~{fragments :: footer}"></footer></body></html>

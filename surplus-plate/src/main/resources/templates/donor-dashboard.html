@@ -1,0 +1,7 @@
+<!DOCTYPE html><html lang="en" th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org"><head th:replace="~{fragments :: head('My dashboard')}"></head><body>
+<header th:replace="~{fragments :: nav}"></header><main class="portal"><div th:replace="~{fragments :: flash}"></div>
+<h1 data-message="Welcome, {0}" th:data-arg0="${account.name}" th:text="'Welcome, ' + ${account.name}"></h1>
+<section><p data-i18n>Account status <strong data-system class="portal-tag" th:text="${account.statusLabel()}"></strong>
+<span th:if="${account.rejectionReason}" th:text="${account.rejectionReason}"></span></p></section>
+<a data-i18n class="btn btn-primary" th:href="@{/donations/manage}">Manage donations and handovers</a>
+<a data-i18n class="btn btn-secondary" th:href="@{/reports/rescues.csv}">Download rescue report</a></main><footer th:replace="~{fragments :: footer}"></footer></body></html>
