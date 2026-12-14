@@ -309,7 +309,7 @@ public final class DesktopWindow {
     private void coordinateFields(EntryForm form,Location point) {
         var lat=form.field("latitude",point==null?"":Double.toString(point.latitude()));
         var lon=form.field("longitude",point==null?"":Double.toString(point.longitude()));
-        form.extra(button("useGps",()->act(form,Location::device,p->{lat.setText(Double.toString(p.latitude()));lon.setText(Double.toString(p.longitude()));})));
+        form.extra(button("useGps",()->{form.problem("");act(form,Location::device,p->{form.problem("");lat.setText(Double.toString(p.latitude()));lon.setText(Double.toString(p.longitude()));});}));
     }
     private Location point(Map<String,String> fields) {
         try {return new Location(Double.parseDouble(fields.get("latitude")),Double.parseDouble(fields.get("longitude")));}
@@ -390,13 +390,13 @@ public final class DesktopWindow {
     private <T> void act(EntryForm form,Callable<T> work,Consumer<T> done) {
         if(busy)return;
         busy=true;frame.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-        if(form!=null)form.submit.setEnabled(false);
+        if(form!=null){form.submit.setEnabled(false);form.dialog.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));}
         io.submit(()->{
             try{T value=work.call();SwingUtilities.invokeLater(()->{ready(form);done.accept(value);});}
             catch(Exception e){SwingUtilities.invokeLater(()->{ready(form);error(form,e);});}
         });
     }
-    private void ready(EntryForm form) {busy=false;frame.setCursor(Cursor.getDefaultCursor());if(form!=null)form.submit.setEnabled(true);}
+    private void ready(EntryForm form) {busy=false;frame.setCursor(Cursor.getDefaultCursor());if(form!=null){form.submit.setEnabled(true);form.dialog.setCursor(Cursor.getDefaultCursor());}}
     private void error(EntryForm form,Exception error) {
         String key=error instanceof PortalClient.Failure?error.getMessage():"connection";
         if(key.equals("sessionEnded")) {

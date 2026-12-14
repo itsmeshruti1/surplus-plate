@@ -68,6 +68,10 @@ class DesktopClientTest {
         assertThat(origin.distanceKm(0,179.9)).isZero();
         assertThat(origin.distanceKm(0,-179.9)).isBetween(22.0,22.5);
         assertThatThrownBy(()->new Location(Double.NaN,0)).hasMessage("badLocation");
+        assertThat(Location.parse("12.825353883297396 77.514526071802962\r\n"))
+                .isEqualTo(new Location(12.825353883297396,77.514526071802962));
+        assertThatThrownBy(()->Location.parse("")).hasMessage("gpsUnavailable");
+        assertThatThrownBy(()->Location.parse("invalid")).hasMessage("gpsUnavailable");
     }
 
     @Test void everyDesktopLanguageHasEveryKey() throws Exception {
